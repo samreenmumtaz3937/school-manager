@@ -1,0 +1,23 @@
+SCHOOL MANAGER - VERCEL DEPLOYMENT NOTES
+
+1. Upload this entire folder's contents to a GitHub repository (the package.json
+   and root index.js must be at the repository root, not inside another folder).
+2. Import that repository into Vercel. Framework/build settings can be left at
+   their detected/default values; there is no build command required.
+3. Create a PostgreSQL database with Neon and copy its connection string.
+4. In Vercel Project Settings -> Environment Variables, add:
+   DATABASE_URL = the Neon connection string (use the pooled connection string
+   if Neon provides one; keep its SSL parameters intact).
+5. Redeploy after adding the environment variable.
+6. Create the database tables once using db/schema.sql in the Neon SQL Editor.
+   Do NOT run db/seed.js on a database containing data: it truncates existing
+   school records and inserts demo records.
+7. Test the homepage and /api/bootstrap, then test add/edit/delete and attendance.
+
+IMPORTANT SECURITY WARNING:
+This project currently has no login/authentication. Do not publish real student,
+teacher, family, phone, fee, photo, or attendance data to a public deployment.
+Use demo-only data until authentication and access controls are added.
+
+The free plans of Vercel and the database provider have usage limits; this setup
+is not unlimited hosting.

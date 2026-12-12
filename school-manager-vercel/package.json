@@ -1,0 +1,20 @@
+{
+  "name": "school-manager",
+  "version": "1.0.0",
+  "description": "School management system: HTML, CSS, JavaScript front end with a Node.js + PostgreSQL back end",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "db:setup": "node db/setup.js",
+    "db:seed": "node db/seed.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "pg": "^8.11.5"
+  }
+}
